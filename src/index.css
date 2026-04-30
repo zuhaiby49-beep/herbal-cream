@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  --color-brand-cream: #FFFFFF;
+  --color-brand-sage: #8A9A5B;
+  --color-brand-forest: #1A2421;
+  --color-brand-stone: #F5F7F5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-brand-cream text-brand-forest font-sans selection:bg-brand-sage selection:text-white antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+/* Custom Utilities */
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.mask-organic {
+  mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23000' d='M44.7,-76.4C58.2,-69.2,70.1,-58,78.2,-44.6C86.3,-31.1,90.5,-15.5,88.7,-0.5C86.8,14.5,78.8,28.9,69.5,41.4C60.2,53.8,49.6,64.2,36.5,72.4C23.4,80.6,7.8,86.6,-7.4,85.2C-22.6,83.9,-37.4,75.1,-50.1,64.3C-62.8,53.6,-73.4,40.9,-79.8,26.4C-86.2,12,-88.4,-4.1,-85.8,-19.7C-83.1,-35.3,-75.6,-50.4,-63.9,-58.5C-52.2,-66.6,-36.3,-67.7,-22.1,-74.4C-7.9,-81,4.7,-93.2,18.4,-94.1C32.1,-95,46.9,-84.6,44.7,-76.4Z' transform='translate(100 100)' /%3E%3C/svg%3E");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+.stagger-item {
+  @apply opacity-0 translate-y-4;
+}
+
+.parallax-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
